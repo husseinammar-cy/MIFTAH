@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MIFTAH – Architecture Tree</title>
+<style>
+:root{--bg:#070b14;--dot:#17213a;--sf:#0f1626;--tx:#dbe6f7;--mu:#7f90ac;--ln:#223152;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--tx);font:14px/1.5 "Segoe UI","IBM Plex Sans Arabic",Tahoma,system-ui,sans-serif;display:flex;flex-direction:column;overflow:hidden}
+.bar{display:flex;flex-wrap:wrap;gap:6px;padding:8px 12px;align-items:center;border-bottom:1px solid var(--ln);background:var(--sf)}
+.bar b{font-size:15px;margin-inline-end:8px;letter-spacing:.3px}
+.bar b small{display:block;font-size:10px;color:var(--mu);font-weight:400;letter-spacing:.2px}
+button,input{font:inherit;color:var(--tx);background:var(--bg);border:1px solid var(--ln);border-radius:6px;padding:4px 10px}
+button{cursor:pointer}button:hover{border-color:#5b8def}button.on{background:#16315f;border-color:#5b8def}
+:focus-visible{outline:2px solid #5b8def;outline-offset:2px}
+.sw{position:relative;flex:1 1 180px;max-width:300px}.sw input{width:100%;box-sizing:border-box}
+#res{position:absolute;inset-inline:0;top:100%;background:var(--sf);border:1px solid var(--ln);border-radius:6px;z-index:9;max-height:260px;overflow:auto;display:none}
+#res button{display:block;width:100%;text-align:start;border:0;border-radius:0;background:none}
+#cr{padding:5px 12px;font-size:13px;color:var(--mu);border-bottom:1px solid var(--ln);background:var(--sf);min-height:20px}
+#cr button{border:0;background:none;padding:0 2px;color:var(--tx);text-decoration:underline dotted}
+main{flex:1;display:flex;min-height:0}
+#cv{flex:1;position:relative;min-width:0;overflow:hidden}
+#sv{width:100%;height:100%;display:block;touch-action:none;cursor:grab;user-select:none}
+#sv:active{cursor:grabbing}
+.bl{position:absolute;inset-inline-start:10px;font-size:11px;font-weight:600;letter-spacing:.5px;pointer-events:none;opacity:.85}
+#hint{position:absolute;inset-inline-end:12px;bottom:8px;color:var(--mu);font-size:11.5px;pointer-events:none;text-align:end;max-width:60%}
+aside{width:320px;background:var(--sf);border-inline-start:1px solid var(--ln);padding:16px;overflow:auto}
+aside h2{margin:0 0 2px;font-size:17px}.pt{color:var(--mu);font-size:12px}
+.tag{display:inline-block;width:10px;height:10px;border-radius:50%;margin-inline-end:6px}
+.rw{margin:12px 0}.rw h4{margin:0 0 3px;font-size:12px;color:var(--mu);font-weight:600}.rw div{margin:2px 0}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;color:#8ee6b0;direction:ltr;unicode-bidi:isolate}
+.ch{margin:2px 4px 2px 0;font-size:12px}
+.nd{cursor:pointer;transition:filter .2s}.nd rect.b{fill:var(--sf);stroke:var(--c);stroke-width:1.4}
+.nd rect.h{fill:var(--c)}
+.nd text{fill:var(--tx);text-anchor:middle;dominant-baseline:central;font-size:12.5px;pointer-events:none}
+.nd .s{fill:var(--mu);font-size:10.5px;font-family:ui-monospace,Menlo,Consolas,monospace}
+.nd:hover rect.b{stroke-width:2.6}.nd.sel rect.b{stroke-width:3;filter:drop-shadow(0 0 8px var(--c))}
+.nd.hit rect.b{fill:color-mix(in srgb,var(--c) 25%,var(--sf))}
+.bd circle{fill:var(--c)}.bd text{fill:#06101f;font-size:10px;font-weight:600}
+.te{fill:none;stroke-width:1.6}
+.lk{fill:none;stroke-width:1.8;stroke-dasharray:6 5}.lk.fl{animation:f 1s linear infinite}.lk.st{stroke-opacity:.45;stroke-width:1.2}
+@keyframes f{to{stroke-dashoffset:-11}}
+@media(prefers-reduced-motion:reduce){.lk.fl{animation:none}}
+.ll{font-size:10px;fill:var(--mu);paint-order:stroke;stroke:var(--bg);stroke-width:3px;text-anchor:middle;pointer-events:none}
+@media(max-width:760px){main{flex-direction:column}aside{width:auto;max-height:38%;border-inline-start:0;border-top:1px solid var(--ln)}}
+</style>
+</head>
+<body>
+<div class="bar"><b>MIFTAH<small>Developed by Hussein Ammar</small></b>
+<div class="sw"><input id="q" type="search" autocomplete="off"><div id="res"></div></div>
+<button id="bz">+</button><button id="bw">−</button><button id="bf"></button><button id="bx"></button><button id="bc"></button><button id="br"></button><button id="bl" class="on"></button><button id="lg"></button></div>
+<nav id="cr"></nav>
+<main><div id="cv"><svg id="sv"><defs id="df"><pattern id="dt" width="28" height="28" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="var(--dot)"/></pattern></defs>
+<g id="vp"><rect x="-9000" y="-3000" width="18000" height="9000" fill="url(#dt)"/><g id="bn"></g><g id="le"></g><g id="lk"></g><g id="ng"></g></g></svg><div id="hint"></div></div><aside id="p"></aside></main>
+
+<script type="application/json" id="d">{"tree": {"id": "miftah", "n": "MIFTAH", "ar": "مفتاح", "r": 0, "d": ["Just-in-time access control: one exact command, on one host, for a limited time, approved by a person, signed and verified by the Linux host.", "نظام صلاحيات مؤقتة: أمر واحد، على جهاز واحد، لوقت محدود، بموافقة شخص وتوقيع رقمي يتحقق منه جهاز لينكس."], "k": [{"id": "users", "n": "Users & Roles", "ar": "المستخدمون والأدوار", "r": 1, "d": ["Who uses the system.", "من يستخدم النظام."], "det": [["Employee: requests a command", "موظف: يطلب أمراً"], ["Approver: approves or rejects", "معتمِد: يوافق أو يرفض"], ["Admin: manages the system", "مدير: يدير النظام"], ["Auditor: read-only", "مدقق: قراءة فقط"]]}, {"id": "web", "n": "Web Interface", "ar": "واجهة الويب", "r": 2, "a": "React + TypeScript", "d": ["The pages users work with.", "الصفحات التي يعمل عليها المستخدمون."], "det": [["Request access", "طلب صلاحية"], ["Approvals", "الموافقات"], ["Grant history + Timeline", "سجل الصلاحيات والخط الزمني"], ["Dashboard, Ledger, Reports", "اللوحة وسجل الأمان والتقارير"]]}, {"id": "api", "n": "Backend API", "ar": "الخادم", "r": 4, "a": "FastAPI • Port 8000", "d": ["Applies the rules, signs grants and records every event.", "يطبّق القواعد ويوقّع الصلاحيات ويسجّل كل حدث."], "k": [{"id": "pol", "n": "Policy Engine", "ar": "محرك السياسات", "r": 5, "d": ["Deny by default. Allows a request only if the role, department, host and duration match a policy.", "الرفض افتراضياً. يسمح بالطلب فقط إذا طابق الدور والقسم والجهاز والمدة سياسة."], "det": [["Role + department check", "فحص الدور والقسم"], ["Maximum duration", "الحد الأقصى للمدة"]]}, {"id": "wf", "n": "Request & Approval", "ar": "الطلب والموافقة", "r": 5, "d": ["An approver reviews the request. Self-approval is blocked and duration can only be shortened.", "المعتمِد يراجع الطلب. الموافقة على الطلب الذاتي ممنوعة والمدة تُقصَّر فقط."]}, {"id": "sig", "n": "Ed25519 Signer", "ar": "موقّع Ed25519", "r": 6, "d": ["Signs the approved grant with the server private key.", "يوقّع الصلاحية المعتمدة بالمفتاح الخاص للخادم."]}]}, {"id": "db", "n": "Database & Audit Log", "ar": "قاعدة البيانات وسجل التدقيق", "r": 7, "a": "PostgreSQL", "d": ["Stores everything. Each audit event is chained to the previous one with SHA-256, so any edit breaks the chain.", "تخزّن كل شيء. كل حدث تدقيق مرتبط بالسابق بـ SHA-256، فأي تعديل يكسر السلسلة."]}, {"id": "host", "n": "Linux Host", "ar": "جهاز لينكس", "r": 8, "d": ["The machine whose sudo access is controlled.", "الجهاز الذي يُتحكم بصلاحية sudo عليه."], "k": [{"id": "agent", "n": "Agent", "ar": "الـ Agent", "r": 9, "a": "systemd • root", "d": ["Checks the signature and its own local allow-list before doing anything.", "يتحقق من التوقيع ومن قائمته المحلية قبل أي إجراء."], "det": [["Verify Ed25519 signature", "التحقق من توقيع Ed25519"], ["Local allow-list", "قائمة الأوامر المحلية"]]}, {"id": "sud", "n": "Temporary sudoers Rule", "ar": "قاعدة sudoers المؤقتة", "r": 9, "f": ["/etc/sudoers.d/miftah-{grant_id}"], "d": ["One fixed rule for the exact command. No wildcards, no shell. Removed automatically at expiry.", "قاعدة ثابتة للأمر المحدد فقط، بلا wildcards ولا shell. تُحذف تلقائياً عند الانتهاء."]}]}]}, "l": [["users", "web", ["uses", "يستخدم"], 1], ["web", "api", ["REST + JWT", "REST + JWT"], 1], ["pol", "wf", ["allowed", "مسموح"], 1], ["wf", "sig", ["approved", "موافقة"], 1], ["sig", "agent", ["signed grant", "تفويض موقّع"], 1], ["agent", "sud", ["verified", "تم التحقق"], 1], ["api", "db", ["events", "أحداث"], 0]]}</script>
+<script>
+const $=s=>document.querySelector(s),NS='http://www.w3.org/2000/svg',el=(t,a,p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);p&&p.append(e);return e};
+const D=JSON.parse($('#d').textContent),ids={},E={},rm=matchMedia('(prefers-reduced-motion:reduce)').matches,ROW=125;
+const BANDS=[[0,1,'#7dd3fc','Project & Users','المشروع والمستخدمون'],[2,3,'#2dd4bf','Web Interface','واجهة الويب'],[4,4,'#fbbf24','Backend API','الخادم (API)'],[5,6,'#e879f9','Security Core','نواة الأمان'],[7,7,'#f87171','Data & Audit','البيانات والتدقيق'],[8,9,'#a3e635','Target Linux Host','جهاز لينكس المستهدف']];
+let cn=0,lang='ar',sel=null,hit=new Set,showL=true,VIS=[],LK=[],raf=0;
+const V={x:0,y:0,k:1},TV={x:0,y:0,k:1},sv=$('#sv'),clamp=k=>Math.min(2.5,Math.max(.15,k));
+const U={ar:{bf:'ملاءمة',bx:'توسيع الكل',bc:'طي الكل',br:'إعادة ضبط',bl:'تدفق البيانات',lg:'EN',ph:'ابحث عن مكوّن أو ملف أو أمر…',hint:'انقر لفتح الفروع • اسحب للتحريك • عجلة الفأرة للتكبير<br>اضغط «توسيع الكل» ثم «تدفق البيانات» لرؤية مسار الصلاحية كاملاً',em:'اختر عقدة لعرض تفاصيلها.',fn:'الوظيفة',ad:'التقنية / المنفذ',fl:'الملفات المرتبطة',cn:'يتصل بـ',rv:'يستقبل',sd:'يرسل',rl:'تدفق البيانات والعلاقات',ch:'العناصر التابعة',dt:'التفاصيل',part:'جزء من',none:'لا نتائج'},
+en:{bf:'Fit',bx:'Expand All',bc:'Collapse All',br:'Reset View',bl:'Data Flow',lg:'عربي',ph:'Search a component, file or command…',hint:'Click to open branches • drag to pan • scroll to zoom<br>Use “Expand All” + “Data Flow” to see the whole grant path',em:'Select a node to see its details.',fn:'Function',ad:'Technology / Port',fl:'Related files',cn:'Connects to',rv:'Receives',sd:'Sends',rl:'Data flow and relations',ch:'Child components',dt:'Details',part:'Part of',none:'No results'}};
+const T=()=>U[lang],t=x=>Array.isArray(x)?x[lang=='ar'?1:0]:x||'',nm=n=>lang=='ar'&&n.ar||n.n,band=r=>BANDS.find(b=>r>=b[0]&&r<=b[1]);
+function walk(n,p){n.id=n.id||'n'+cn++;n._p=p;n.r=n.r??p.r+1;n._c=n.col||band(n.r)[2];ids[n.id]=n;(n.k||[]).forEach(k=>walk(k,n))}
+walk(D.tree,null);D.tree._o=true;Object.values(ids).forEach(n=>n._o=true);
+const all=Object.values(ids);all.forEach(n=>n._x=[n.n,n.ar,n.a,...(n.f||[]),...(n.d||[]),...(n.c||[]),...(n.i||[]),...(n.o||[]),...(n.det||[]).flat()].join(' ').toLowerCase());
+BANDS.forEach(b=>{const c=b[2];$('#df').append(Object.assign(el('marker',{id:'m'+c.slice(1),viewBox:'0 0 8 8',refX:7,refY:4,markerWidth:7,markerHeight:7,orient:'auto'}),{innerHTML:`<path d="M0 0L8 4L0 8z" fill="${c}"/>`}));
+const y=(b[0]-.5)*ROW,h=(b[1]-b[0]+1)*ROW;el('rect',{x:-9000,y,width:18000,height:h,fill:c,'fill-opacity':.045},$('#bn'));el('line',{x1:-9000,x2:9000,y1:y,y2:y,stroke:c,'stroke-opacity':.3,'stroke-dasharray':'3 6'},$('#bn'));
+const d=document.createElement('div');d.className='bl';d.style.color=c;d.dataset.y=y;$('#cv').append(d);b.push(d)});
+function lines(n){const s=nm(n);if(s.length<=22)return[s];const i=s.lastIndexOf(' ',22);return i<8?[s]:[s.slice(0,i),s.slice(i+1)]}
+function lp(A,B){const dy=B.py-A.py;let x1,y1,x2,y2,d;
+if(Math.abs(dy)<20){const s=B.px>A.px?1:-1;x1=A.px+s*A._w/2;y1=A.py;x2=B.px-s*B._w/2;y2=B.py;d=`M${x1} ${y1}C${x1+s*50} ${y1} ${x2-s*50} ${y2} ${x2} ${y2}`}
+else{const s=dy>0?1:-1;x1=A.px;y1=A.py+s*A._h/2;x2=B.px;y2=B.py-s*B._h/2;const k=Math.max(35,Math.abs(y2-y1)/2);d=`M${x1} ${y1}C${x1} ${y1+s*k} ${x2} ${y2-s*k} ${x2} ${y2}`}
+return[d,(x1+x2)/2,(y1+y2)/2]}
+function mk(n){const g=el('g',{class:'nd'},$('#ng'));g.dataset.id=n.id;g.style.setProperty('--c',n._c);
+const b=el('rect',{class:'b',rx:8},g),h=el('rect',{class:'h',rx:2,height:3},g),tx=el('text',{},g),bd=el('g',{class:'bd'},g);el('circle',{r:9},bd);const bt=el('text',{'text-anchor':'middle',y:.5},bd);
+if(n._p){n.px=n._p.px;n.py=n._p.py;n.o=0}else{n.px=n.x;n.py=n.y;n.o=1}
+return E[n.id]={g,b,h,tx,bd,bt,e:n._p?el('path',{class:'te',stroke:n._c,'stroke-opacity':.55},$('#le')):null}}
+function draw(){VIS=[];(function w(n){VIS.push(n);if(n._o&&n.k)n.k.forEach(w)})(D.tree);
+VIS.forEach(n=>{n._L=lines(n);n._w=Math.min(200,Math.max(100,Math.max(...n._L.map(l=>l.length),(n.a||'').length)*7.2+30));n._h=16+15*n._L.length+(n.a?14:0)});
+let cur=0;(function lay(n){const ks=n._o&&n.k?n.k:[];if(!ks.length){n.tx=cur+n._w/2;cur+=n._w+22}else{ks.forEach(lay);n.tx=(ks[0].tx+ks[ks.length-1].tx)/2;cur=Math.max(cur,n.tx+n._w/2+22)}})(D.tree);
+const rows={};VIS.forEach(n=>(rows[n.r]=rows[n.r]||[]).push(n));
+for(const r in rows){const a=rows[r].sort((p,q)=>p.tx-q.tx);for(let i=1;i<a.length;i++){const m=a[i-1].tx+(a[i-1]._w+a[i]._w)/2+22;if(a[i].tx<m)a[i].tx=m}}
+const sh=(Math.min(...VIS.map(n=>n.tx-n._w/2))+Math.max(...VIS.map(n=>n.tx+n._w/2)))/2;VIS.forEach(n=>{n.x=n.tx-sh;n.y=n.r*ROW});
+const vs=new Set(VIS.map(n=>n.id));for(const id in E)if(!vs.has(id)){E[id].g.remove();E[id].e&&E[id].e.remove();delete E[id]}
+VIS.forEach(n=>{const e=E[n.id]||mk(n),w=n._w,h=n._h;e.b.setAttribute('x',-w/2);e.b.setAttribute('y',-h/2);e.b.setAttribute('width',w);e.b.setAttribute('height',h);
+e.h.setAttribute('x',-w/2+10);e.h.setAttribute('y',-h/2);e.h.setAttribute('width',w-20);
+e.tx.innerHTML='';n._L.forEach((l,i)=>Object.assign(el('tspan',{x:0,y:-h/2+15+i*15},e.tx),{textContent:l}));
+if(n.a)Object.assign(el('tspan',{class:'s',x:0,y:-h/2+15+n._L.length*15},e.tx),{textContent:n.a});
+e.g.classList.toggle('sel',n==sel);e.g.classList.toggle('hit',hit.has(n.id));
+e.bd.style.display=n.k?'':'none';e.bd.setAttribute('transform',`translate(0 ${h/2})`);e.bt.textContent=n._o?'−':n.k?n.k.length:''});
+$('#lk').innerHTML='';LK=[];if(showL)D.l.forEach(l=>{const a=ids[l[0]],b=ids[l[1]];if(!a||!b||!vs.has(a.id)||!vs.has(b.id))return;
+LK.push({a,b,p:el('path',{class:'lk '+(l[3]?'fl':'st'),stroke:a._c,'marker-end':`url(#m${a._c.slice(1)})`},$('#lk')),t:Object.assign(el('text',{class:'ll'},$('#lk')),{textContent:l[3]?t(l[2]):''})})});
+panel();crumbs();ui();kick()}
+const kick=()=>{raf||(raf=requestAnimationFrame(tick))};
+function tick(){raf=0;let b=false;const f=rm?1:.18;
+for(const k of['x','y','k']){const d=TV[k]-V[k];if(Math.abs(d)>(k=='k'?.0005:.3)){V[k]+=d*f;b=true}else V[k]=TV[k]}
+$('#vp').setAttribute('transform',`translate(${V.x} ${V.y}) scale(${V.k})`);
+BANDS.forEach(bd=>{const d=bd[bd.length-1],y=d.dataset.y*V.k+V.y+6;d.textContent=lang=='ar'?bd[4]:bd[3];d.style.top=y+'px';d.style.display=y>-20&&y<sv.clientHeight?'':'none'});
+for(const n of VIS){const dx=n.x-n.px,dy=n.y-n.py;if(Math.abs(dx)>.3||Math.abs(dy)>.3||n.o<.99){n.px+=dx*f;n.py+=dy*f;n.o=Math.min(1,n.o+(rm?1:.07));b=true}else{n.px=n.x;n.py=n.y;n.o=1}
+const e=E[n.id];e.g.setAttribute('transform',`translate(${n.px} ${n.py})`);e.g.style.opacity=n.o;if(e.e){e.e.setAttribute('d',lp(n._p,n)[0]);e.e.style.opacity=n.o}}
+LK.forEach(l=>{const[d,x,y]=lp(l.a,l.b);l.p.setAttribute('d',d);l.t.setAttribute('x',x);l.t.setAttribute('y',y-3)});
+if(b)kick()}
+function fit(list,zoomIn){let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;list.forEach(n=>{x0=Math.min(x0,n.x-n._w/2);x1=Math.max(x1,n.x+n._w/2);y0=Math.min(y0,n.y-n._h/2);y1=Math.max(y1,n.y+n._h/2)});
+const vw=sv.clientWidth,vh=sv.clientHeight,fk=Math.min((vw-100)/(x1-x0),(vh-100)/(y1-y0)),k=clamp(zoomIn?Math.min(fk,1.1):Math.min(TV.k,fk));
+TV.k=k;TV.x=vw/2-(x0+x1)/2*k;TV.y=vh/2-(y0+y1)/2*k;kick()}
+function center(n){const k=Math.max(TV.k,.7);TV.k=k;TV.x=sv.clientWidth/2-n.x*k;TV.y=sv.clientHeight/2-n.y*k;kick()}
+function go(n){for(let p=n._p;p;p=p._p)p._o=true;sel=n;draw();center(n)}
+function click(n){if(n.k)n._o=!n._o;sel=n;draw();n._o?fit([n,...n.k],false):center(n)}
+function panel(){const n=sel,u=T();if(!n){$('#p').innerHTML=`<p class="pt">${u.em}</p>`;return}
+const rw=(l,v)=>v&&v.length?`<div class="rw"><h4>${l}</h4>${[].concat(v).map(x=>`<div>${x}</div>`).join('')}</div>`:'';
+const d=t(n.d)||(n._p?`${u.part}: ${nm(n._p)}. ${t(n._p.d)}`:''),ch=(x,pre,l)=>`<button class="ch" data-go="${x.id}">${pre} ${nm(x)}${l?` (${t(l)})`:''}</button>`;
+const rel=D.l.flatMap(l=>l[0]==n.id?[ch(ids[l[1]],'→',l[2])]:l[1]==n.id?[ch(ids[l[0]],'←',l[2])]:[]),path=[];for(let p=n._p;p;p=p._p)path.unshift(nm(p));
+$('#p').innerHTML=`<h2><span class="tag" style="background:${n._c}"></span>${nm(n)}</h2><div class="pt">${path.join(' / ')}</div>${rw(u.fn,d)}${rw(u.ad,n.a&&`<code>${n.a}</code>`)}${rw(u.fl,(n.f||[]).map(x=>`<code>${x}</code>`))}${rw(u.cn,n.c)}${rw(u.rv,n.i)}${rw(u.sd,n.o)}${rw(u.dt,(n.det||[]).map(x=>'• '+t(x)))}${rel.length?`<div class="rw"><h4>${u.rl}</h4>${rel.join('')}</div>`:''}${n.k?`<div class="rw"><h4>${u.ch}</h4>${n.k.map(k=>`<button class="ch" data-go="${k.id}">${nm(k)}</button>`).join('')}</div>`:''}`}
+function crumbs(){const a=[];for(let p=sel||D.tree;p;p=p._p)a.unshift(p);$('#cr').innerHTML=a.map(n=>`<button data-go="${n.id}">${nm(n)}</button>`).join(' › ')}
+function ui(){const u=T(),h=document.documentElement;h.lang=lang;h.dir=lang=='ar'?'rtl':'ltr';['bf','bx','bc','br','bl','lg'].forEach(k=>$('#'+k).textContent=u[k]);$('#q').placeholder=u.ph;$('#hint').innerHTML=u.hint;$('#bl').classList.toggle('on',showL)}
+const P=new Map();let mode=null,st=null;const setV=()=>{Object.assign(V,TV);kick()};
+sv.addEventListener('pointerdown',e=>{P.set(e.pointerId,[e.clientX,e.clientY]);sv.setPointerCapture(e.pointerId);
+if(P.size==2){const[a,b]=[...P.values()];mode='pinch';st={d:Math.hypot(a[0]-b[0],a[1]-b[1]),...TV};return}
+const g=e.target.closest('.nd');mode='pan';st={x:e.clientX,y:e.clientY,tx:TV.x,ty:TV.y,n:g&&ids[g.dataset.id],mv:false}});
+sv.addEventListener('pointermove',e=>{if(!P.has(e.pointerId))return;P.set(e.pointerId,[e.clientX,e.clientY]);
+if(mode=='pinch'&&P.size==2){const[a,b]=[...P.values()],r=sv.getBoundingClientRect(),mx=(a[0]+b[0])/2-r.left,my=(a[1]+b[1])/2-r.top,k=clamp(st.k*Math.hypot(a[0]-b[0],a[1]-b[1])/st.d);TV.x=mx-(mx-st.x)*k/st.k;TV.y=my-(my-st.y)*k/st.k;TV.k=k;setV()}
+else if(mode=='pan'){if(Math.hypot(e.clientX-st.x,e.clientY-st.y)>4)st.mv=true;if(st.mv){TV.x=st.tx+e.clientX-st.x;TV.y=st.ty+e.clientY-st.y;setV()}}});
+const up=e=>{P.delete(e.pointerId);if(mode=='pan'&&st.n&&!st.mv&&e.type=='pointerup')click(st.n);if(!P.size)mode=null};
+sv.addEventListener('pointerup',up);sv.addEventListener('pointercancel',up);
+sv.addEventListener('wheel',e=>{e.preventDefault();const r=sv.getBoundingClientRect(),mx=e.clientX-r.left,my=e.clientY-r.top,k=clamp(TV.k*Math.exp(-e.deltaY*.0015));TV.x=mx-(mx-TV.x)*k/TV.k;TV.y=my-(my-TV.y)*k/TV.k;TV.k=k;setV()},{passive:false});
+const zoom=f=>{const mx=sv.clientWidth/2,my=sv.clientHeight/2,k=clamp(TV.k*f);TV.x=mx-(mx-TV.x)*k/TV.k;TV.y=my-(my-TV.y)*k/TV.k;TV.k=k;kick()};
+document.addEventListener('click',e=>{const a=e.target.closest('[data-go]'),r=e.target.closest('[data-res]');if(a)go(ids[a.dataset.go]);if(r){$('#res').style.display='none';go(ids[r.dataset.res])}});
+$('#q').oninput=e=>{const q=e.target.value.trim().toLowerCase(),r=$('#res');hit=new Set;if(q.length>1){const m=all.filter(n=>n._x.includes(q));m.forEach(n=>hit.add(n.id));
+r.innerHTML=m.slice(0,8).map(n=>`<button data-res="${n.id}">${nm(n)}${n.a?` <code>${n.a}</code>`:''}</button>`).join('')||`<button disabled>${T().none}</button>`;r.style.display='block'}else r.style.display='none';draw()};
+$('#bz').onclick=()=>zoom(1.3);$('#bw').onclick=()=>zoom(1/1.3);$('#bf').onclick=()=>fit(VIS,true);
+$('#bx').onclick=()=>{all.forEach(n=>n._o=true);draw();fit(VIS,true)};$('#bc').onclick=()=>{all.forEach(n=>n._o=true);D.tree._o=true;draw();fit(VIS,true)};
+$('#br').onclick=()=>{all.forEach(n=>n._o=true);D.tree._o=true;sel=null;hit=new Set;$('#q').value='';$('#res').style.display='none';draw();fit(VIS,true)};
+$('#bl').onclick=()=>{showL=!showL;draw()};$('#lg').onclick=()=>{lang=lang=='ar'?'en':'ar';draw()};
+draw();fit(VIS,true);setV();
+</script>
+</body>
+</html>
