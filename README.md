@@ -10,7 +10,9 @@
 
 [🌐 المخطط التفاعلي](https://claude.ai/artifact/HCpj49A9Qo986iJXq4KJBs) ·
 [📄 الدليل الكامل](report/MIFTAH_Complete_Guide_AR.docx) ·
-[⌨️ أوامر التشغيل](report/MIFTAH_Commands.md)
+[⌨️ أوامر التشغيل](report/MIFTAH_Commands.md) ·
+[📝 التقرير](report/MIFTAH_Report_AR.docx) ·
+[🇬🇧 English](README_EN.md)
 
 </div>
 

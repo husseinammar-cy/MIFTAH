@@ -1,0 +1,28 @@
+[Unit]
+Description=MIFTAH Just-In-Time Access Agent (HUSSEIN AMMAR)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+Environment=PYTHONPATH=/opt/miftah
+ExecStart=/usr/bin/python3 -m miftah_agent run -c /etc/miftah/agent.json
+Restart=always
+RestartSec=3
+User=root
+# The agent only needs to write sudoers grants and its own state.
+NoNewPrivileges=true
+ProtectSystem=strict
+ReadWritePaths=/etc/sudoers.d /var/lib/miftah
+ProtectHome=true
+PrivateTmp=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+RestrictSUIDSGID=true
+LockPersonality=true
+SystemCallArchitectures=native
+
+[Install]
+WantedBy=multi-user.target
